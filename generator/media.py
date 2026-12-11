@@ -129,6 +129,32 @@ def make_scene_clip(keywords: str, seconds: float, workdir: Path, index: int,
     return out
 
 
+MOVES = ["zoom_in", "pan_right", "zoom_out", "pan_left", "zoom_in_up", "pan_down"]
+
+
+def still_clip(image: Path, seconds: float, out: Path, move: str) -> Path:
+    """Turn one picture into a moving shot (slow cinematic zoom or pan)."""
+    frames = int(seconds * FPS) + 1
+    n = max(frames - 1, 1)
+    z_max = 1.18
+    zoom = {
+        "zoom_in": f"1+{z_max - 1:.2f}*on/{n}",
+        "zoom_out": f"{z_max:.2f}-{z_max - 1:.2f}*on/{n}",
+        "zoom_in_up": f"1+{z_max - 1:.2f}*on/{n}",
+    }.get(move, f"{z_max:.2f}")
+    x = {"pan_right": f"(iw-iw/zoom)*on/{n}", "pan_left": f"(iw-iw/zoom)*(1-on/{n})"}.get(
+        move, "iw/2-(iw/zoom/2)")
+    y = {"zoom_in_up": f"(ih-ih/zoom)*(1-on/{n})", "pan_down": f"(ih-ih/zoom)*on/{n}"}.get(
+        move, "ih/2-(ih/zoom/2)")
+    vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+          f"zoompan=z='{zoom}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},"
+          f"eq=saturation=1.08,setsar=1")
+    run(["ffmpeg", "-y", "-loop", "1", "-i", str(image), "-vf", vf, "-t", f"{seconds:.3f}",
+         "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", str(out)])
+    return out
+
+
 def fit_clip(src: Path, seconds: float, out: Path) -> Path:
     """Make an animated clip exactly `seconds` long and 1080x1920.
     A clip shorter than the narration is slowed down a little (max 1.5x),
