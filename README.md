@@ -22,32 +22,34 @@ You do nothing except: download → quick check → post (about 5 minutes a day)
 
 ---
 
-## One-time setup (about 15 minutes)
+## One-time setup — FREE mode ($0)
 
-### 1. Get two keys
+FREE mode works with **no keys at all**: the story is written by Pollinations
+(free, no signup) and every scene is a 3D Pixar-style picture (Pollinations, free)
+with slow cinematic camera movement, plus the Telugu voice and subtitles.
 
-| Key | Where | Cost |
+For better stories, add one free key (no credit card):
+
+| Secret name | Where | Cost |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | https://console.anthropic.com → API Keys | Pay per use. About 1–2 US cents per episode |
-| `FAL_KEY` | https://fal.ai → sign in → Billing (add credit) → API Keys | About $4–5 per 1-minute 3D episode |
-| `PEXELS_API_KEY` | https://www.pexels.com/api → "Get Started" | Free (backup visuals) |
+| `GEMINI_API_KEY` | https://aistudio.google.com → Get API key | Free tier |
+| `POLLINATIONS_TOKEN` (optional) | https://auth.pollinations.ai | Free; faster pictures, no watermark |
+| `PEXELS_API_KEY` (optional) | https://www.pexels.com/api | Free; backup visuals |
 
-Without `FAL_KEY` there is no 3D animation: videos use Pexels stock clips, or colour
-backgrounds if that key is missing too. The 3D cost limit per episode is
-`max_paid_seconds_per_episode` in `config.json` (Kling charges per second of video).
+Add secrets in this repo: **Settings → Secrets and variables → Actions → New repository secret**.
 
-### 2. Add them to GitHub
+### Make your first video
 
-In this repo: **Settings → Secrets and variables → Actions → New repository secret**.
-Add `ANTHROPIC_API_KEY`, `FAL_KEY` and `PEXELS_API_KEY`.
+**Actions** tab → **Make daily Telugu episode** → **Run workflow**. After about
+5 minutes, open **Releases** (right side of the repo home page) and download the video.
+From then on it runs by itself every day at 05:47 Dubai time.
 
-### 3. Make your first video now
+### Optional paid upgrades (only if you want them later)
 
-**Actions** tab → **Make daily Telugu episode** → **Run workflow**.
-After about 3–5 minutes, open the **Releases** page (right side of the repo
-home page). Download `episode_001.mp4` and copy the text from `post.txt`.
-
-From now on it runs by itself every day at 05:47 Dubai time.
+| Secret name | What it adds | Cost |
+|---|---|---|
+| `FAL_KEY` (fal.ai) | Real 3D animation of every scene (Kling) with consistent characters | About $4–5 per episode |
+| `ANTHROPIC_API_KEY` | Claude writes the stories | About 1–2 cents per episode |
 
 ---
 
