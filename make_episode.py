@@ -15,7 +15,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from generator import media
+from generator import animate, media
 from generator.script_writer import write_episode
 
 ROOT = Path(__file__).parent
@@ -35,6 +35,7 @@ def main() -> None:
     p.add_argument("--offline-voice", action="store_true", help="silent voice track, for testing without internet")
     p.add_argument("--save-state", action="store_true", help="record a --script episode in the series memory")
     p.add_argument("--keep-work", action="store_true", help="keep the temporary files")
+    p.add_argument("--no-animation", action="store_true", help="skip 3D animation even if FAL_KEY is set")
     args = p.parse_args()
 
     config = load_json(ROOT / "config.json")
@@ -58,18 +59,39 @@ def main() -> None:
 
     # 2. Voice + 3. visuals, scene by scene
     pexels_key = os.environ.get("PEXELS_API_KEY")
-    if not pexels_key:
-        print("PEXELS_API_KEY not set: using colour backgrounds instead of stock videos.")
+    fal_key = None if args.no_animation else os.environ.get("FAL_KEY")
+    anim = config["animation"]
+    if fal_key:
+        print("FAL_KEY found: making 3D animated scenes.")
+        new_sheets = animate.ensure_characters(state, anim, fal_key, ROOT)
+        if new_sheets:
+            print("  New character sheets:", ", ".join(new_sheets))
+    else:
+        print("FAL_KEY not set: using stock videos / colour backgrounds instead of 3D animation.")
     pause = config["pause_between_scenes"]
     timings, voices, clips, used = [], [], [], set()
+    paid_seconds, budget = 0, anim["max_paid_seconds_per_episode"]
     for i, scene in enumerate(ep["scenes"]):
-        print(f"Scene {i + 1}/{len(ep['scenes'])}: {scene['visual_keywords_en']}")
+        print(f"Scene {i + 1}/{len(ep['scenes'])}: {scene.get('shot_en') or scene['visual_keywords_en']}")
         wav = work / f"voice_{i:02d}.wav"
         seconds = media.make_voice(scene["text_te"], wav, config["voice"], config["voice_rate"],
                                    pause, args.offline_voice)
         voices.append(wav)
         timings.append(seconds)
-        clips.append(media.make_scene_clip(scene["visual_keywords_en"], seconds, work, i, used, pexels_key))
+        clip = None
+        if fal_key and paid_seconds + 10 <= budget:
+            try:
+                key_url = animate.make_keyframe(scene, state, anim, fal_key, ROOT)
+                raw, paid = animate.make_animated_clip(scene, key_url, seconds, anim, fal_key,
+                                                       work / f"anim_{i:02d}.mp4")
+                paid_seconds += paid
+                clip = media.fit_clip(raw, seconds, work / f"clip_{i:02d}.mp4")
+            except Exception as e:  # keep going with a stock clip for this scene
+                print(f"  3D animation failed for this scene, using backup visuals: {e}")
+        clips.append(clip or media.make_scene_clip(scene["visual_keywords_en"], seconds, work, i,
+                                                   used, pexels_key))
+    if fal_key:
+        print(f"Animated video seconds paid for: {paid_seconds}")
 
     # 4. Subtitles + final video
     header = f"{state['series_name_te']} • Part {episode_no}"
