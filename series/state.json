@@ -28,5 +28,13 @@
       "look_en": "55-year-old South Indian village mother, warm brown skin, grey-streaked hair in a bun, red bindi, green cotton saree with a gold border, glass bangles, kind tired eyes"
     }
   ],
-  "episodes": []
+  "episodes": [
+    {
+      "episode": 1,
+      "date": "2026-12-11",
+      "title_te": "మొదటి జీతం",
+      "summary_en": "Ravi, a newcomer to Hyderabad, spends his first salary impulsively on a phone EMI before setting aside money for his mother. When he learns her roof is leaking, an unknown caller makes a worrying claim about a loan in her name.",
+      "lesson_en": "Set aside essential bills and family money before committing to a new EMI."
+    }
+  ]
 }
