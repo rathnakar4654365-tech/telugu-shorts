@@ -3,10 +3,30 @@
   "series_name_en": "Salary Day",
   "premise_en": "Ravi, a 24-year-old from a small town in Andhra, gets his first job in a Hyderabad office. Every episode he makes a real-life money, work or life mistake, faces the consequences, and learns one practical lesson. Drama, suspense and family emotion, with a cliffhanger at the end of each part.",
   "characters": [
-    {"name_te": "రవి", "name_en": "Ravi", "about_en": "24, hero, kind but impulsive with money, wants to impress people"},
-    {"name_te": "లక్ష్మి", "name_en": "Lakshmi", "about_en": "Ravi's older sister, works in a bank, calm and smart, his money guide"},
-    {"name_te": "కిరణ్", "name_en": "Kiran", "about_en": "Ravi's flashy office friend, always pushes loans, shortcuts and get-rich-quick schemes"},
-    {"name_te": "అమ్మ", "name_en": "Amma", "about_en": "Ravi's mother in the village, worries about him, family pressure and love"}
+    {
+      "name_te": "రవి",
+      "name_en": "Ravi",
+      "about_en": "24, hero, kind but impulsive with money, wants to impress people",
+      "look_en": "24-year-old South Indian young man, slim, warm brown skin, short wavy black hair, light stubble, big expressive dark eyes, wears a light blue checked half-sleeve shirt, dark blue jeans and black sneakers"
+    },
+    {
+      "name_te": "లక్ష్మి",
+      "name_en": "Lakshmi",
+      "about_en": "Ravi's older sister, works in a bank, calm and smart, his money guide",
+      "look_en": "28-year-old South Indian woman, warm brown skin, long black hair in a single braid, small red bindi, small gold earrings, wears a mustard-yellow cotton kurta with a maroon dupatta, calm confident smile"
+    },
+    {
+      "name_te": "కిరణ్",
+      "name_en": "Kiran",
+      "about_en": "Ravi's flashy office friend, always pushes loans, shortcuts and get-rich-quick schemes",
+      "look_en": "25-year-old South Indian man, styled spiky black hair, thin moustache, sunglasses pushed up on his head, flashy red jacket over a black t-shirt, thin gold chain, cocky grin"
+    },
+    {
+      "name_te": "అమ్మ",
+      "name_en": "Amma",
+      "about_en": "Ravi's mother in the village, worries about him, family pressure and love",
+      "look_en": "55-year-old South Indian village mother, warm brown skin, grey-streaked hair in a bun, red bindi, green cotton saree with a gold border, glass bangles, kind tired eyes"
+    }
   ],
   "episodes": []
 }
