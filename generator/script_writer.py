@@ -1,0 +1,117 @@
+"""Writes the next Telugu episode script with the Claude API.
+
+The script continues the series stored in series/state.json, so every
+episode follows on from the one before and ends on a cliffhanger.
+"""
+import json
+import os
+import re
+
+SYSTEM_PROMPT = """You write viral 1-minute vertical micro-drama episodes in Telugu \
+for YouTube Shorts, Instagram Reels and TikTok.
+
+Rules:
+- Write natural, spoken, everyday Telugu (the way people talk in Hyderabad/Andhra), \
+not bookish Telugu. English words that Telugu speakers really use (salary, EMI, \
+phone, office, loan) are fine.
+- Narration is read by a single narrator voice. Dialogue may appear inside \
+narration, e.g.  రవి అన్నాడు: "ఇది ఎలా జరిగింది?"
+- Total narration must be 45 to 58 seconds when spoken: about 110 to 140 Telugu words.
+- Scene 1 is the HOOK: a shocking or emotional first line that stops scrolling \
+in under 2 seconds. Never start with greetings.
+- The middle scenes tell the story and teach ONE practical lesson about money, \
+work or daily life, shown through what happens, not lectured.
+- The last scene is a CLIFFHANGER that makes people want the next part, followed \
+by a short line asking them to follow for the next part.
+- Keep it family-friendly, original, and do not use real people or brands.
+- 6 to 8 scenes. Each scene's narration is 1 or 2 short sentences.
+- For each scene give 2 to 4 simple ENGLISH keywords for a stock video search \
+(people, places, objects, mood), e.g. "young indian man counting money".
+
+Reply with JSON only, no markdown, in exactly this shape:
+{
+  "title_te": "short Telugu episode title",
+  "scenes": [
+    {"text_te": "Telugu narration", "visual_keywords_en": "english keywords"}
+  ],
+  "lesson_en": "the lesson in one English sentence",
+  "summary_en": "2-3 English sentences: what happened, for continuity",
+  "youtube_title": "catchy title, Telugu + a few English words, under 90 characters, ends with | Part N",
+  "description": "2-3 line Telugu description for the post",
+  "hashtags": ["#telugu", "..."]
+}"""
+
+
+def _build_user_prompt(state: dict) -> str:
+    episode_no = len(state.get("episodes", [])) + 1
+    lines = [
+        f"Series name: {state['series_name_te']} ({state['series_name_en']})",
+        f"Series idea: {state['premise_en']}",
+        "Main characters:",
+    ]
+    for c in state.get("characters", []):
+        lines.append(f"- {c['name_te']} ({c['name_en']}): {c['about_en']}")
+    previous = state.get("episodes", [])[-8:]
+    if previous:
+        lines.append("\nWhat happened in recent episodes (oldest first):")
+        for ep in previous:
+            lines.append(f"Part {ep['episode']}: {ep['summary_en']} (lesson: {ep['lesson_en']})")
+    else:
+        lines.append("\nThis is the very first episode. Introduce the main character fast.")
+    used = [ep["lesson_en"] for ep in state.get("episodes", [])]
+    if used:
+        lines.append("\nDo NOT repeat these lessons: " + "; ".join(used[-20:]))
+    if previous:
+        lines.append(f"\nWrite Part {episode_no}. It must continue the story from the last cliffhanger.")
+    else:
+        lines.append("\nWrite Part 1.")
+    return "\n".join(lines)
+
+
+def _extract_json(text: str) -> dict:
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end == -1:
+        raise ValueError("The model did not return JSON:\n" + text[:500])
+    return json.loads(text[start : end + 1])
+
+
+def _validate(ep: dict) -> None:
+    if not isinstance(ep.get("scenes"), list) or not (3 <= len(ep["scenes"]) <= 12):
+        raise ValueError("Script must have between 3 and 12 scenes")
+    for s in ep["scenes"]:
+        if not s.get("text_te") or not s.get("visual_keywords_en"):
+            raise ValueError(f"Scene is missing text or keywords: {s}")
+    for key in ("title_te", "summary_en", "lesson_en", "youtube_title"):
+        if not ep.get(key):
+            raise ValueError(f"Script is missing '{key}'")
+
+
+def write_episode(state: dict, model: str, retries: int = 2) -> dict:
+    import anthropic  # imported here so --script mode works without the package
+
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise SystemExit(
+            "ANTHROPIC_API_KEY is not set. Add it as a GitHub secret "
+            "(see README) or use --script samples/episode_sample.json to test."
+        )
+    client = anthropic.Anthropic(api_key=api_key)
+    prompt = _build_user_prompt(state)
+    last_error = None
+    for _ in range(retries + 1):
+        msg = client.messages.create(
+            model=model,
+            max_tokens=4000,
+            system=SYSTEM_PROMPT,
+            messages=[{"role": "user", "content": prompt}],
+        )
+        text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+        try:
+            ep = _extract_json(text)
+            _validate(ep)
+            return ep
+        except (ValueError, json.JSONDecodeError) as e:  # ask again
+            last_error = e
+    raise RuntimeError(f"Could not get a valid script: {last_error}")
