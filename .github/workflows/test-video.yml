@@ -1,4 +1,4 @@
-name: Test video (sample episode, no keys needed)
+name: Test video (sample episode)
 
 on:
   workflow_dispatch: {}
@@ -23,7 +23,13 @@ jobs:
       - name: Make sample episode
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
         run: python make_episode.py --script samples/episode_sample.json
+      - name: Save character sheets
+        run: |
+          git config user.name "episode-bot"
+          git config user.email "episode-bot@users.noreply.github.com"
+          if [ -d characters ]; then git add characters; git commit -m "Character sheets" || true; git push; fi
       - name: Publish test video (Releases page)
         env:
           GH_TOKEN: ${{ github.token }}
