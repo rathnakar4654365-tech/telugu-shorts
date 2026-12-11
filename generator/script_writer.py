@@ -25,14 +25,25 @@ work or daily life, shown through what happens, not lectured.
 by a short line asking them to follow for the next part.
 - Keep it family-friendly, original, and do not use real people or brands.
 - 6 to 8 scenes. Each scene's narration is 1 or 2 short sentences.
-- For each scene give 2 to 4 simple ENGLISH keywords for a stock video search \
-(people, places, objects, mood), e.g. "young indian man counting money".
+- The video is a 3D animated film. For each scene also give, in ENGLISH:
+  - "characters": names (English) of the main characters visible in the shot, 0 to 2 \
+of them, chosen only from the character list.
+  - "shot_en": one vivid sentence describing the still frame: who, where, what they \
+are doing, facial expression, camera angle (close-up, wide, over-the-shoulder), \
+lighting and mood. Settings are Indian (Hyderabad flat, office, street, village \
+home). Make shots varied and cinematic.
+  - "motion_en": one short sentence describing what moves in the next 5-10 seconds \
+(the character's action and expression change, plus a simple camera move).
+  - "visual_keywords_en": 2 to 4 simple keywords, used as a backup stock-video search.
+- Never show readable text, logos, real brands or real people in shots.
 
 Reply with JSON only, no markdown, in exactly this shape:
 {
   "title_te": "short Telugu episode title",
   "scenes": [
-    {"text_te": "Telugu narration", "visual_keywords_en": "english keywords"}
+    {"text_te": "Telugu narration", "characters": ["Ravi"],
+     "shot_en": "close-up of ...", "motion_en": "Ravi slowly ...",
+     "visual_keywords_en": "english keywords"}
   ],
   "lesson_en": "the lesson in one English sentence",
   "summary_en": "2-3 English sentences: what happened, for continuity",
@@ -50,7 +61,7 @@ def _build_user_prompt(state: dict) -> str:
         "Main characters:",
     ]
     for c in state.get("characters", []):
-        lines.append(f"- {c['name_te']} ({c['name_en']}): {c['about_en']}")
+        lines.append(f"- {c['name_te']} ({c['name_en']}): {c['about_en']}. Looks: {c.get('look_en', '')}")
     previous = state.get("episodes", [])[-8:]
     if previous:
         lines.append("\nWhat happened in recent episodes (oldest first):")
