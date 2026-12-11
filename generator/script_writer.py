@@ -99,26 +99,26 @@ def _validate(ep: dict) -> None:
             raise ValueError(f"Script is missing '{key}'")
 
 
-def write_episode(state: dict, model: str, retries: int = 2) -> dict:
-    import anthropic  # imported here so --script mode works without the package
+def _ask(prompt: str, model: str, gemini_model: str) -> str:
+    """Claude if ANTHROPIC_API_KEY is set (paid), otherwise a free AI."""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        import anthropic
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        raise SystemExit(
-            "ANTHROPIC_API_KEY is not set. Add it as a GitHub secret "
-            "(see README) or use --script samples/episode_sample.json to test."
-        )
-    client = anthropic.Anthropic(api_key=api_key)
+        client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+        msg = client.messages.create(model=model, max_tokens=4000, system=SYSTEM_PROMPT,
+                                     messages=[{"role": "user", "content": prompt}])
+        return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+    from generator.free_ai import write_text
+
+    return write_text(SYSTEM_PROMPT, prompt, gemini_model)
+
+
+def write_episode(state: dict, model: str, gemini_model: str = "gemini-flash-latest",
+                  retries: int = 2) -> dict:
     prompt = _build_user_prompt(state)
     last_error = None
     for _ in range(retries + 1):
-        msg = client.messages.create(
-            model=model,
-            max_tokens=4000,
-            system=SYSTEM_PROMPT,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+        text = _ask(prompt, model, gemini_model)
         try:
             ep = _extract_json(text)
             _validate(ep)
