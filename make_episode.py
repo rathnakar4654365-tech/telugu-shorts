@@ -15,7 +15,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from generator import animate, media
+from generator import animate, free_ai, media
 from generator.script_writer import write_episode
 
 ROOT = Path(__file__).parent
@@ -27,6 +27,15 @@ def load_json(path: Path) -> dict:
 
 def save_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def free_picture_prompt(scene: dict, state: dict, style: str) -> str:
+    wanted = {n.strip().lower() for n in scene.get("characters", [])}
+    looks = " ".join(f"{c['name_en']} is a {c['look_en']}." for c in state.get("characters", [])
+                     if c["name_en"].lower() in wanted)
+    shot = scene.get("shot_en") or scene["visual_keywords_en"]
+    return (f"{style}. Vertical 9:16 movie frame. {shot}. {looks} "
+            f"No text, no letters, no watermark, no logo.")
 
 
 def main() -> None:
@@ -48,8 +57,10 @@ def main() -> None:
         print(f"Using script {args.script}")
         ep = load_json(args.script)
     else:
-        print(f"Writing Part {episode_no} of {state['series_name_en']} with {config['model']}...")
-        ep = write_episode(state, config["model"])
+        writer = ("Claude" if os.environ.get("ANTHROPIC_API_KEY") else
+                  "Gemini (free)" if os.environ.get("GEMINI_API_KEY") else "Pollinations (free)")
+        print(f"Writing Part {episode_no} of {state['series_name_en']} with {writer}...")
+        ep = write_episode(state, config["model"], config.get("gemini_model", "gemini-flash-latest"))
     ep["episode"] = episode_no
 
     out_dir = ROOT / "output" / f"episode_{episode_no:03d}"
@@ -67,7 +78,9 @@ def main() -> None:
         if new_sheets:
             print("  New character sheets:", ", ".join(new_sheets))
     else:
-        print("FAL_KEY not set: using stock videos / colour backgrounds instead of 3D animation.")
+        print("FAL_KEY not set: FREE mode, 3D-style pictures with camera movement.")
+    free_images = config.get("free_images", True) and not args.offline_voice
+    episode_seed = random.randint(1, 10_000_000)
     pause = config["pause_between_scenes"]
     timings, voices, clips, used = [], [], [], set()
     paid_seconds, budget = 0, anim["max_paid_seconds_per_episode"]
@@ -88,6 +101,14 @@ def main() -> None:
                 clip = media.fit_clip(raw, seconds, work / f"clip_{i:02d}.mp4")
             except Exception as e:  # keep going with a stock clip for this scene
                 print(f"  3D animation failed for this scene, using backup visuals: {e}")
+        if clip is None and free_images:
+            try:
+                img = free_ai.free_image(free_picture_prompt(scene, state, anim["style"]),
+                                         work / f"pic_{i:02d}.jpg", seed=episode_seed + i)
+                clip = media.still_clip(img, seconds, work / f"clip_{i:02d}.mp4",
+                                        media.MOVES[i % len(media.MOVES)])
+            except Exception as e:
+                print(f"  Free picture failed for this scene, using backup visuals: {e}")
         clips.append(clip or media.make_scene_clip(scene["visual_keywords_en"], seconds, work, i,
                                                    used, pexels_key))
     if fal_key:
