@@ -9,7 +9,11 @@ YouTube Shorts, Instagram Reels and TikTok — automatically.
    man with his first job in Hyderabad. Each episode teaches one money or life
    lesson, continues from the previous part, and ends on a cliffhanger.
 2. **Makes the Telugu voice-over** (free Microsoft neural voice, `te-IN-MohanNeural`).
-3. **Finds matching stock video clips** for each scene (free Pexels API).
+3. **Animates every scene in 3D** (Pixar-like style) with your own characters:
+   Ravi, Lakshmi, Kiran and Amma are drawn once and saved in `characters/`, so they
+   look the same in every episode. Each scene is drawn by Nano Banana Pro, then
+   animated by Kling 2.6 Pro (through fal.ai). Without a fal.ai key it uses free
+   stock clips (Pexels) instead.
 4. **Builds a 1080×1920 vertical video** with big animated Telugu subtitles.
 5. **Publishes it on the Releases page** of this repo with a ready title,
    description and hashtags. You download it on your phone and post it.
@@ -25,14 +29,17 @@ You do nothing except: download → quick check → post (about 5 minutes a day)
 | Key | Where | Cost |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | https://console.anthropic.com → API Keys | Pay per use. About 1–2 US cents per episode |
-| `PEXELS_API_KEY` | https://www.pexels.com/api → "Get Started" | Free |
+| `FAL_KEY` | https://fal.ai → sign in → Billing (add credit) → API Keys | About $4–5 per 1-minute 3D episode |
+| `PEXELS_API_KEY` | https://www.pexels.com/api → "Get Started" | Free (backup visuals) |
 
-Without the Pexels key, videos use colour backgrounds instead of stock clips.
+Without `FAL_KEY` there is no 3D animation: videos use Pexels stock clips, or colour
+backgrounds if that key is missing too. The 3D cost limit per episode is
+`max_paid_seconds_per_episode` in `config.json` (Kling charges per second of video).
 
 ### 2. Add them to GitHub
 
 In this repo: **Settings → Secrets and variables → Actions → New repository secret**.
-Add `ANTHROPIC_API_KEY` and `PEXELS_API_KEY`.
+Add `ANTHROPIC_API_KEY`, `FAL_KEY` and `PEXELS_API_KEY`.
 
 ### 3. Make your first video now
 
