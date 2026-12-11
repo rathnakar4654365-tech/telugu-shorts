@@ -1,0 +1,10 @@
+{
+  "model": "claude-sonnet-5-5",
+  "voice": "te-IN-MohanNeural",
+  "voice_rate": "+8%",
+  "pause_between_scenes": 0.35,
+  "font": "Noto Sans Telugu",
+  "music_volume": 0.12,
+  "follow_line": "తర్వాతి పార్ట్ కోసం ఫాలో అవ్వండి 🔔",
+  "extra_hashtags": ["#telugu", "#telugushorts", "#telugustories", "#moneytips", "#shorts"]
+}
