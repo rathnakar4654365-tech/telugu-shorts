@@ -1,18 +1,87 @@
 {
   "title_te": "మూడు రోజుల్లో జీతం మాయం",
   "scenes": [
-    {"text_te": "జీతం పడిన మూడు రోజుల్లోనే రవి అకౌంట్‌లో మిగిలింది కేవలం 212 రూపాయలు.", "visual_keywords_en": "shocked young man looking at phone"},
-    {"text_te": "హైదరాబాద్‌లో మొదటి ఉద్యోగం. నెలకు ముప్పై ఐదు వేల జీతం. రవి ఆనందానికి హద్దులు లేవు.", "visual_keywords_en": "city office building night lights"},
-    {"text_te": "కొత్త ఫోన్ EMI, ఫ్రెండ్స్‌తో పార్టీ, ఆన్‌లైన్ షాపింగ్. ఒక్కసారి కూడా లెక్క చూసుకోలేదు.", "visual_keywords_en": "friends party restaurant celebration"},
-    {"text_te": "అప్పుడే అక్క లక్ష్మి ఫోన్ చేసింది. \"రవీ, జీతం రాగానే ముందు నీకు నువ్వే కట్టుకో\" అంది.", "visual_keywords_en": "woman talking on phone at home"},
-    {"text_te": "రవికి అర్థం కాలేదు. లక్ష్మి నవ్వి చెప్పింది: \"జీతం పడిన రోజే పది శాతం సేవింగ్స్‌కి పంపు. మిగిలినదే ఖర్చు పెట్టు.\"", "visual_keywords_en": "coins piggy bank saving money"},
-    {"text_te": "ఆ రాత్రి రవి ఫోన్‌కి ఒక మెసేజ్ వచ్చింది.", "visual_keywords_en": "phone notification dark room"},
-    {"text_te": "\"మీ లోన్ EMI కట్టలేదు. రేపటి లోపు కట్టకపోతే...\" రవి చేతులు వణికాయి.", "visual_keywords_en": "worried man hands on face night"},
-    {"text_te": "తర్వాత ఏమైంది? పార్ట్ 2 కోసం ఫాలో అవ్వండి.", "visual_keywords_en": "city road night rain"}
+    {
+      "text_te": "జీతం పడిన మూడు రోజుల్లోనే రవి అకౌంట్‌లో మిగిలింది కేవలం 212 రూపాయలు.",
+      "visual_keywords_en": "shocked young man looking at phone",
+      "characters": [
+        "Ravi"
+      ],
+      "shot_en": "close-up of Ravi sitting on his bed in a small rented Hyderabad room at night, phone light on his shocked face",
+      "motion_en": "Ravi's eyes go wide and his mouth falls open, camera slowly pushes in on his face"
+    },
+    {
+      "text_te": "హైదరాబాద్‌లో మొదటి ఉద్యోగం. నెలకు ముప్పై ఐదు వేల జీతం. రవి ఆనందానికి హద్దులు లేవు.",
+      "visual_keywords_en": "city office building night lights",
+      "characters": [
+        "Ravi"
+      ],
+      "shot_en": "wide shot of Ravi walking out of a modern glass office building in Hyderabad at dusk, city lights behind him, big happy smile",
+      "motion_en": "Ravi punches the air happily and walks toward the camera, camera tracks backward"
+    },
+    {
+      "text_te": "కొత్త ఫోన్ EMI, ఫ్రెండ్స్‌తో పార్టీ, ఆన్‌లైన్ షాపింగ్. ఒక్కసారి కూడా లెక్క చూసుకోలేదు.",
+      "visual_keywords_en": "friends party restaurant celebration",
+      "characters": [
+        "Ravi",
+        "Kiran"
+      ],
+      "shot_en": "Ravi and Kiran laughing at a colourful rooftop restaurant table full of food at night, shopping bags at their feet",
+      "motion_en": "Kiran raises a glass of juice, Ravi laughs and taps his phone to pay, camera slowly circles the table"
+    },
+    {
+      "text_te": "అప్పుడే అక్క లక్ష్మి ఫోన్ చేసింది. \"రవీ, జీతం రాగానే ముందు నీకు నువ్వే కట్టుకో\" అంది.",
+      "visual_keywords_en": "woman talking on phone at home",
+      "characters": [
+        "Lakshmi"
+      ],
+      "shot_en": "medium shot of Lakshmi at a cosy home desk talking on her phone, evening lamp light, serious caring expression",
+      "motion_en": "Lakshmi speaks into the phone and gently shakes her head, camera slowly pushes in"
+    },
+    {
+      "text_te": "రవికి అర్థం కాలేదు. లక్ష్మి నవ్వి చెప్పింది: \"జీతం పడిన రోజే పది శాతం సేవింగ్స్‌కి పంపు. మిగిలినదే ఖర్చు పెట్టు.\"",
+      "visual_keywords_en": "coins piggy bank saving money",
+      "characters": [
+        "Lakshmi"
+      ],
+      "shot_en": "close-up of Lakshmi smiling wisely, holding a small clay piggy bank, warm lamp light",
+      "motion_en": "Lakshmi drops a coin into the piggy bank and smiles, camera slowly tilts down to the piggy bank"
+    },
+    {
+      "text_te": "ఆ రాత్రి రవి ఫోన్‌కి ఒక మెసేజ్ వచ్చింది.",
+      "visual_keywords_en": "phone notification dark room",
+      "characters": [
+        "Ravi"
+      ],
+      "shot_en": "Ravi lying in bed in a dark room, his phone on the pillow suddenly lighting up with a notification",
+      "motion_en": "the phone glows and buzzes, Ravi slowly turns his head toward it, camera slowly pushes in on the phone"
+    },
+    {
+      "text_te": "\"మీ లోన్ EMI కట్టలేదు. రేపటి లోపు కట్టకపోతే...\" రవి చేతులు వణికాయి.",
+      "visual_keywords_en": "worried man hands on face night",
+      "characters": [
+        "Ravi"
+      ],
+      "shot_en": "extreme close-up of Ravi's worried face lit by his phone screen, sweat on his forehead, dark room",
+      "motion_en": "Ravi's hands start to tremble and he swallows nervously, camera slowly zooms in on his eyes"
+    },
+    {
+      "text_te": "తర్వాత ఏమైంది? పార్ట్ 2 కోసం ఫాలో అవ్వండి.",
+      "visual_keywords_en": "city road night rain",
+      "characters": [
+        "Ravi"
+      ],
+      "shot_en": "wide shot of Ravi standing alone on an empty Hyderabad street at night in the rain, street lights glowing",
+      "motion_en": "rain falls, Ravi looks up at the sky, camera slowly pulls back and rises"
+    }
   ],
   "lesson_en": "Pay yourself first: move 10% of your salary to savings on salary day, then spend the rest.",
   "summary_en": "Ravi gets his first Hyderabad salary of 35,000 and blows it in three days on a phone EMI, parties and shopping. His sister Lakshmi teaches him to save 10% first. That night he gets a scary message about a missed loan EMI.",
   "youtube_title": "3 రోజుల్లో జీతం మొత్తం మాయం 😱 | Salary Day | Part 1",
   "description": "మొదటి జీతం... మూడు రోజుల్లో ఖాళీ! రవి చేసిన తప్పు మీరు చేయకండి. జీతం రాగానే ముందు ఏం చేయాలో ఈ కథలో చూడండి.",
-  "hashtags": ["#salaryday", "#savings", "#emi"]
+  "hashtags": [
+    "#salaryday",
+    "#savings",
+    "#emi"
+  ]
 }
