@@ -6,5 +6,13 @@
   "font": "Noto Sans Telugu",
   "music_volume": 0.12,
   "follow_line": "తర్వాతి పార్ట్ కోసం ఫాలో అవ్వండి 🔔",
-  "extra_hashtags": ["#telugu", "#telugushorts", "#telugustories", "#moneytips", "#shorts"]
+  "extra_hashtags": ["#telugu", "#telugushorts", "#telugustories", "#3danimation", "#shorts"],
+  "animation": {
+    "style": "High-end 3D animated feature film style, stylized Pixar-like characters with big expressive eyes and soft skin shading, warm cinematic lighting, rich vibrant colours, detailed Indian environments, shallow depth of field",
+    "image_model": "fal-ai/nano-banana-pro",
+    "edit_model": "fal-ai/nano-banana-pro/edit",
+    "video_model": "fal-ai/kling-video/v2.6/pro/image-to-video",
+    "use_5s_clip_up_to": 6.5,
+    "max_paid_seconds_per_episode": 70
+  }
 }
