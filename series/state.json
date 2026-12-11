@@ -1,0 +1,12 @@
+{
+  "series_name_te": "జీతం రోజు",
+  "series_name_en": "Salary Day",
+  "premise_en": "Ravi, a 24-year-old from a small town in Andhra, gets his first job in a Hyderabad office. Every episode he makes a real-life money, work or life mistake, faces the consequences, and learns one practical lesson. Drama, suspense and family emotion, with a cliffhanger at the end of each part.",
+  "characters": [
+    {"name_te": "రవి", "name_en": "Ravi", "about_en": "24, hero, kind but impulsive with money, wants to impress people"},
+    {"name_te": "లక్ష్మి", "name_en": "Lakshmi", "about_en": "Ravi's older sister, works in a bank, calm and smart, his money guide"},
+    {"name_te": "కిరణ్", "name_en": "Kiran", "about_en": "Ravi's flashy office friend, always pushes loans, shortcuts and get-rich-quick schemes"},
+    {"name_te": "అమ్మ", "name_en": "Amma", "about_en": "Ravi's mother in the village, worries about him, family pressure and love"}
+  ],
+  "episodes": []
+}
