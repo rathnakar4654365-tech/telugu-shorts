@@ -1,12 +1,20 @@
 {
   "model": "claude-sonnet-5-5",
+  "gemini_model": "gemini-flash-latest",
+  "free_images": true,
   "voice": "te-IN-MohanNeural",
   "voice_rate": "+8%",
   "pause_between_scenes": 0.35,
   "font": "Noto Sans Telugu",
   "music_volume": 0.12,
   "follow_line": "తర్వాతి పార్ట్ కోసం ఫాలో అవ్వండి 🔔",
-  "extra_hashtags": ["#telugu", "#telugushorts", "#telugustories", "#3danimation", "#shorts"],
+  "extra_hashtags": [
+    "#telugu",
+    "#telugushorts",
+    "#telugustories",
+    "#3danimation",
+    "#shorts"
+  ],
   "animation": {
     "style": "High-end 3D animated feature film style, stylized Pixar-like characters with big expressive eyes and soft skin shading, warm cinematic lighting, rich vibrant colours, detailed Indian environments, shallow depth of field",
     "image_model": "fal-ai/nano-banana-pro",
