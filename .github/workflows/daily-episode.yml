@@ -1,9 +1,6 @@
 name: Make daily Telugu episode
 
 on:
-  schedule:
-    # Every day at 01:47 UTC = 05:47 Dubai / 07:17 India
-    - cron: "47 1 * * *"
   workflow_dispatch: {}   # "Run workflow" button for an extra episode any time
 
 permissions:
